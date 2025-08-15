@@ -1,0 +1,17 @@
+services:
+
+  # Application & web server
+  app:
+    container_name: "php-env"
+    build:
+      context: .
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    ports:
+      - 8070:80
+    networks:
+      - laravel
+
+networks:
+  laravel:
